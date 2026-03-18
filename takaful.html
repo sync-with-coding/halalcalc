@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Takaful Calculator — Islamic Insurance Contribution Tool | HalalCalc</title>
+<meta name="description" content="Calculate your Takaful (Islamic insurance) contributions, surplus sharing, and coverage amounts. Halal alternative to conventional insurance."/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><div class="logo-icon">☪</div><span class="logo-text">Halal<span>Calc</span></span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="zakat.html">Zakat</a>
+      <a href="murabaha.html">Murabaha</a>
+      <a href="sukuk.html">Sukuk</a>
+      <a href="takaful.html" class="active">Takaful</a>
+    </div>
+  </div>
+</nav>
+<div class="calc-page">
+  <div class="calc-page-inner">
+    <div class="calc-page-header fade-up">
+      <div class="breadcrumb"><a href="index.html">Home</a> › Takaful Calculator</div>
+      <h1>🛡️ Takaful Calculator</h1>
+      <p>Calculate your Takaful contributions, operator fee, surplus sharing, and net coverage — the halal alternative to conventional insurance.</p>
+    </div>
+    <div class="ad-slot"><div class="ad-slot-label">Advertisement</div><p>Ad space — 728×90</p></div>
+    <div class="calc-box fade-up-2">
+      <div class="calc-box-header">
+        <span>🛡️</span>
+        <div><h2>Takaful Contribution Calculator</h2><p>Mutual protection fund — participants donate, not pay premiums</p></div>
+      </div>
+      <div class="calc-body">
+        <div class="form-row single">
+          <div class="field">
+            <label>Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option><option value="£">GBP (£)</option>
+              <option value="₨">PKR (₨)</option><option value="﷼">SAR (﷼)</option><option value="د.إ">AED (د.إ)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Coverage Amount Desired</label><div class="prefix-wrap"><span class="prefix" id="s1">$</span><input type="number" id="coverage" placeholder="e.g. 100000" min="0"/></div></div>
+          <div class="field"><label>Takaful Model</label>
+            <select id="model">
+              <option value="wakala">Wakala (agency fee model)</option>
+              <option value="mudharabah">Mudharabah (profit-sharing model)</option>
+              <option value="hybrid">Hybrid (Wakala + Mudharabah)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Annual Contribution (Tabarru)</label><div class="prefix-wrap"><span class="prefix" id="s2">$</span><input type="number" id="contrib" placeholder="e.g. 1200" min="0"/></div></div>
+          <div class="field"><label>Operator / Wakala Fee (%)</label><input type="number" id="fee_pct" placeholder="e.g. 20" min="0" max="50" step="0.5"/></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Investment Profit Rate on Savings (%)</label><input type="number" id="invest_rate" placeholder="e.g. 5" min="0" step="0.1"/></div>
+          <div class="field"><label>Surplus Sharing Ratio — Participants (%)</label><input type="number" id="surplus_pct" placeholder="e.g. 70" min="0" max="100"/></div>
+        </div>
+        <div class="form-row single">
+          <div class="field"><label>Policy Duration (years)</label><input type="number" id="years" placeholder="e.g. 10" min="1" max="40"/></div>
+        </div>
+        <button class="calc-btn" onclick="calcTakaful()">Calculate Takaful Plan →</button>
+        <div class="result-panel" id="result">
+          <p class="result-title">📊 Takaful Plan Summary</p>
+          <div class="result-grid">
+            <div class="result-item"><span class="val" id="r-monthly">$0</span><span class="lbl">Monthly contribution</span></div>
+            <div class="result-item"><span class="val" id="r-tabarru">$0</span><span class="lbl">Risk fund (Tabarru)</span></div>
+            <div class="result-item"><span class="val" id="r-fee">$0</span><span class="lbl">Operator fee</span></div>
+            <div class="result-item"><span class="val" id="r-invest">$0</span><span class="lbl">Investment portion</span></div>
+            <div class="result-item"><span class="val" id="r-surplus">$0</span><span class="lbl">Est. annual surplus share</span></div>
+            <div class="result-item"><span class="val" id="r-total">$0</span><span class="lbl">Total paid over term</span></div>
+          </div>
+          <p class="result-note" id="r-note">—</p>
+        </div>
+      </div>
+    </div>
+    <div class="ad-slot"><div class="ad-slot-label">Advertisement</div><p>Ad space — 336×280</p></div>
+    <div class="info-box fade-up-3">
+      <h3>📖 What is Takaful?</h3>
+      <p>Takaful is Islamic insurance based on the principle of mutual assistance (Ta'awun). Participants contribute to a shared fund (Tabarru) to support each other in times of loss — rather than paying premiums to an insurer for profit.</p>
+      <ul style="margin-top:10px;">
+        <li><strong>Wakala model:</strong> Operator charges a fixed agency fee for managing the fund</li>
+        <li><strong>Mudharabah model:</strong> Operator shares in the investment profits of the fund</li>
+        <li><strong>Hybrid:</strong> Wakala fee for operations + Mudharabah on investment returns</li>
+        <li>Any surplus in the risk fund is shared back with participants — unlike conventional insurance</li>
+      </ul>
+    </div>
+    <div class="info-box">
+      <h3>✅ Takaful vs Conventional Insurance</h3>
+      <ul>
+        <li><strong>Conventional:</strong> Premium = insurer's income. Uncertainty (gharar) and gambling (maysir) elements present</li>
+        <li><strong>Takaful:</strong> Contribution = donation to mutual fund. Operator earns fee, not the risk premium</li>
+        <li>Surplus in Takaful funds is returned to participants — in conventional insurance it is kept as profit</li>
+        <li>Takaful investments are only made in Shariah-compliant assets</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon">☪</div><span class="logo-text">Halal<span>Calc</span></span></a><p>Free Islamic finance calculators trusted by Muslims worldwide.</p></div>
+      <div class="footer-col"><h4>Calculators</h4><a href="zakat.html">Zakat</a><a href="murabaha.html">Murabaha</a><a href="musharakah.html">Musharakah</a><a href="ijara.html">Ijara</a><a href="sukuk.html">Sukuk</a><a href="takaful.html">Takaful</a></div>
+      <div class="footer-col"><h4>Site</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 HalalCalc</span><span class="disclaimer">For informational purposes only. Consult a qualified Islamic scholar or financial advisor.</span></div>
+  </div>
+</footer>
+<script>
+  const cur = document.getElementById('currency');
+  cur.addEventListener('change', () => ['s1','s2'].forEach(id => document.getElementById(id).textContent = cur.value));
+  function fmt(n) { return cur.value + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function calcTakaful() {
+    const coverage = parseFloat(document.getElementById('coverage').value)||0;
+    const contrib = parseFloat(document.getElementById('contrib').value)||0;
+    const fee_pct = parseFloat(document.getElementById('fee_pct').value)||0;
+    const invest_rate = parseFloat(document.getElementById('invest_rate').value)||0;
+    const surplus_pct = parseFloat(document.getElementById('surplus_pct').value)||70;
+    const years = parseFloat(document.getElementById('years').value)||1;
+    if (!contrib) { alert('Please enter your annual contribution.'); return; }
+    const monthly = contrib / 12;
+    const fee = contrib * (fee_pct/100);
+    const tabarru = contrib * 0.6;
+    const invest = contrib - fee - tabarru;
+    const investIncome = invest * (invest_rate/100);
+    const surplusShare = (tabarru * 0.1 + investIncome) * (surplus_pct/100);
+    const total = contrib * years;
+    document.getElementById('r-monthly').textContent = fmt(monthly);
+    document.getElementById('r-tabarru').textContent = fmt(tabarru);
+    document.getElementById('r-fee').textContent = fmt(fee);
+    document.getElementById('r-invest').textContent = fmt(Math.max(0,invest));
+    document.getElementById('r-surplus').textContent = fmt(Math.max(0,surplusShare));
+    document.getElementById('r-total').textContent = fmt(total);
+    document.getElementById('r-note').textContent = `✅ Coverage: ${fmt(coverage)}. You contribute ${fmt(monthly)}/month. Operator fee: ${fmt(fee)}/year. Estimated surplus returned to you: ~${fmt(surplusShare)}/year. Total contributions over ${years} years: ${fmt(total)}.`;
+    document.getElementById('result').classList.add('show');
+    document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+</script>
+</body>
+</html>

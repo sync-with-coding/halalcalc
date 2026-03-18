@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sadaqah Planner — Plan Your Voluntary Charity | HalalCalc</title>
+<meta name="description" content="Plan your annual Sadaqah (voluntary charity) giving. Set a budget, track giving goals, and distribute across causes throughout the year."/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><div class="logo-icon">☪</div><span class="logo-text">Halal<span>Calc</span></span></a>
+    <div class="nav-links"><a href="index.html">Home</a><a href="zakat.html">Zakat</a><a href="murabaha.html">Murabaha</a><a href="musharakah.html">Musharakah</a><a href="ijara.html">Ijara</a></div>
+  </div>
+</nav>
+<div class="calc-page">
+  <div class="calc-page-inner">
+    <div class="calc-page-header fade-up">
+      <div class="breadcrumb"><a href="index.html">Home</a> › Sadaqah Planner</div>
+      <h1>💚 Sadaqah Planner</h1>
+      <p>Plan your voluntary charity giving across the year and distribute it across the causes you care about.</p>
+    </div>
+    <div class="ad-slot"><div class="ad-slot-label">Advertisement</div><p>Ad space — 728×90</p></div>
+    <div class="calc-box fade-up-2">
+      <div class="calc-box-header"><span>💚</span><div><h2>Sadaqah Planner</h2><p>Plan your yearly charity budget and distribution</p></div></div>
+      <div class="calc-body">
+        <div class="form-row">
+          <div class="field"><label>Currency</label>
+            <select id="currency"><option value="$">USD ($)</option><option value="£">GBP (£)</option><option value="₨">PKR (₨)</option><option value="﷼">SAR (﷼)</option><option value="د.إ">AED (د.إ)</option></select>
+          </div>
+          <div class="field"><label>Monthly Income</label><div class="prefix-wrap"><span class="prefix" id="sym1">$</span><input type="number" id="income" placeholder="e.g. 3000" min="0"/></div></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>% of income to give as Sadaqah</label><input type="number" id="pct" placeholder="e.g. 5" min="0" max="100" step="0.5"/></div>
+          <div class="field"><label>Additional fixed monthly amount</label><div class="prefix-wrap"><span class="prefix" id="sym2">$</span><input type="number" id="fixed" placeholder="0" min="0"/></div></div>
+        </div>
+        <p style="font-size:13px;font-weight:600;color:var(--green);margin:12px 0 10px;text-transform:uppercase;letter-spacing:0.05em;">Distribute Across Causes (%)</p>
+        <div class="form-row">
+          <div class="field"><label>Orphans & Children</label><input type="number" id="c1" placeholder="e.g. 30" min="0" max="100"/></div>
+          <div class="field"><label>Food & Water</label><input type="number" id="c2" placeholder="e.g. 25" min="0" max="100"/></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Education</label><input type="number" id="c3" placeholder="e.g. 20" min="0" max="100"/></div>
+          <div class="field"><label>Masjid / Islamic causes</label><input type="number" id="c4" placeholder="e.g. 15" min="0" max="100"/></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Medical / Disaster relief</label><input type="number" id="c5" placeholder="e.g. 10" min="0" max="100"/></div>
+          <div class="field"><label>Other</label><input type="number" id="c6" placeholder="0" min="0" max="100"/></div>
+        </div>
+        <button class="calc-btn" onclick="calcSadaqah()">Generate My Sadaqah Plan →</button>
+        <div class="result-panel" id="result">
+          <p class="result-title">📊 Your Sadaqah Plan</p>
+          <div class="result-grid">
+            <div class="result-item"><span class="val" id="r-monthly">$0</span><span class="lbl">Monthly Sadaqah</span></div>
+            <div class="result-item"><span class="val" id="r-annual">$0</span><span class="lbl">Annual Sadaqah</span></div>
+            <div class="result-item"><span class="val" id="r-ramadan">$0</span><span class="lbl">Ramadan Total (3x)</span></div>
+            <div class="result-item"><span class="val" id="r-daily">$0</span><span class="lbl">Daily Equivalent</span></div>
+          </div>
+          <div id="causes-breakdown" style="margin-top:1rem;"></div>
+          <p class="result-note" id="r-note">—</p>
+        </div>
+      </div>
+    </div>
+    <div class="ad-slot"><div class="ad-slot-label">Advertisement</div><p>Ad space — 336×280</p></div>
+    <div class="info-box fade-up-3">
+      <h3>📖 About Sadaqah</h3>
+      <p>Sadaqah is voluntary charity given for the sake of Allah (SWT). Unlike Zakat, it has no minimum or fixed percentage — any amount given sincerely counts. The Prophet ﷺ said: "Sadaqah does not decrease wealth" (Muslim).</p>
+      <ul style="margin-top:10px;">
+        <li>Give regularly — even small amounts consistently are beloved</li>
+        <li>Ramadan is the best time — rewards are multiplied</li>
+        <li>Sadaqah Jariyah (ongoing charity) gives reward even after death</li>
+        <li>Examples: feeding someone, building a well, teaching knowledge</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon">☪</div><span class="logo-text">Halal<span>Calc</span></span></a><p>Free Islamic finance calculators trusted by Muslims worldwide.</p></div>
+      <div class="footer-col"><h4>Calculators</h4><a href="zakat.html">Zakat</a><a href="murabaha.html">Murabaha</a><a href="musharakah.html">Musharakah</a><a href="ijara.html">Ijara</a><a href="nisab.html">Nisab</a><a href="sadaqah.html">Sadaqah</a></div>
+      <div class="footer-col"><h4>Site</h4><a href="index.html">Home</a><a href="#">About</a><a href="#">Privacy</a></div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 HalalCalc</span><span class="disclaimer">For informational purposes only. Consult a qualified Islamic scholar.</span></div>
+  </div>
+</footer>
+<script>
+  const cur = document.getElementById('currency');
+  cur.addEventListener('change', () => ['sym1','sym2'].forEach(id => document.getElementById(id).textContent = cur.value));
+  function fmt(n) { return cur.value + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function calcSadaqah() {
+    const income = parseFloat(document.getElementById('income').value)||0;
+    const pct = parseFloat(document.getElementById('pct').value)||0;
+    const fixed = parseFloat(document.getElementById('fixed').value)||0;
+    const monthly = (income * pct / 100) + fixed;
+    const annual = monthly * 12;
+    const ramadan = monthly * 3;
+    const daily = monthly / 30;
+    document.getElementById('r-monthly').textContent = fmt(monthly);
+    document.getElementById('r-annual').textContent = fmt(annual);
+    document.getElementById('r-ramadan').textContent = fmt(ramadan);
+    document.getElementById('r-daily').textContent = fmt(daily);
+    const causes = [
+      {id:'c1',name:'Orphans & Children'},{id:'c2',name:'Food & Water'},
+      {id:'c3',name:'Education'},{id:'c4',name:'Masjid / Islamic'},
+      {id:'c5',name:'Medical / Disaster'},{id:'c6',name:'Other'}
+    ];
+    const totalPct = causes.reduce((a,c)=>a+(parseFloat(document.getElementById(c.id).value)||0),0);
+    let breakdown = '';
+    if (totalPct > 0) {
+      breakdown = '<p style="font-size:12px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Monthly by cause</p><div class="result-grid">';
+      causes.forEach(c => {
+        const p = parseFloat(document.getElementById(c.id).value)||0;
+        if (p > 0) breakdown += `<div class="result-item"><span class="val">${fmt(monthly*p/100)}</span><span class="lbl">${c.name} (${p}%)</span></div>`;
+      });
+      breakdown += '</div>';
+      if (Math.round(totalPct) !== 100) breakdown += `<p style="font-size:12px;color:var(--muted);margin-top:8px;">⚠️ Your cause percentages add up to ${totalPct}% (should be 100%)</p>`;
+    }
+    document.getElementById('causes-breakdown').innerHTML = breakdown;
+    document.getElementById('r-note').textContent = `✅ Giving ${fmt(monthly)} monthly = ${fmt(annual)} per year. That is just ${fmt(daily)} per day — less than a cup of coffee.`;
+    document.getElementById('result').classList.add('show');
+    document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Musharakah Calculator — Islamic Partnership Finance | HalalCalc</title>
+<meta name="description" content="Calculate profit and loss sharing for Islamic Musharakah (partnership) contracts. Enter capital contributions and get exact profit distribution."/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">☪</div>
+      <span class="logo-text">Halal<span>Calc</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="zakat.html">Zakat</a>
+      <a href="murabaha.html">Murabaha</a>
+      <a href="musharakah.html" class="active">Musharakah</a>
+      <a href="ijara.html">Ijara</a>
+    </div>
+  </div>
+</nav>
+<div class="calc-page">
+  <div class="calc-page-inner">
+    <div class="calc-page-header fade-up">
+      <div class="breadcrumb"><a href="index.html">Home</a> › Musharakah Calculator</div>
+      <h1>🤝 Musharakah Calculator</h1>
+      <p>Calculate profit and loss sharing between partners in an Islamic joint venture.</p>
+    </div>
+    <div class="ad-slot"><div class="ad-slot-label">Advertisement</div><p>Ad space — 728×90</p></div>
+    <div class="calc-box fade-up-2">
+      <div class="calc-box-header">
+        <span>🤝</span>
+        <div><h2>Musharakah Calculator</h2><p>Up to 4 partners supported</p></div>
+      </div>
+      <div class="calc-body">
+        <div class="form-row single">
+          <div class="field">
+            <label>Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option><option value="£">GBP (£)</option>
+              <option value="₨">PKR (₨)</option><option value="﷼">SAR (﷼)</option><option value="د.إ">AED (د.إ)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Total Business Profit / Loss</label><div class="prefix-wrap"><span class="prefix" id="sym1">$</span><input type="number" id="profit" placeholder="e.g. 50000"/></div></div>
+          <div class="field"><label>Profit / Loss?</label><select id="pl_type"><option value="profit">Profit</option><option value="loss">Loss</option></select></div>
+        </div>
+        <p style="font-size:13px;font-weight:600;color:var(--green);margin:12px 0 10px;text-transform:uppercase;letter-spacing:0.05em;">Partner Capital Contributions</p>
+        <div class="form-row">
+          <div class="field"><label>Partner 1 — Capital</label><div class="prefix-wrap"><span class="prefix" id="sym2">$</span><input type="number" id="p1c" placeholder="e.g. 100000" min="0"/></div></div>
+          <div class="field"><label>Partner 1 — Name (optional)</label><input type="text" id="p1n" placeholder="e.g. Ahmed"/></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Partner 2 — Capital</label><div class="prefix-wrap"><span class="prefix" id="sym3">$</span><input type="number" id="p2c" placeholder="e.g. 50000" min="0"/></div></div>
+          <div class="field"><label>Partner 2 — Name (optional)</label><input type="text" id="p2n" placeholder="e.g. Omar"/></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Partner 3 — Capital (optional)</label><div class="prefix-wrap"><span class="prefix" id="sym4">$</span><input type="number" id="p3c" placeholder="0" min="0"/></div></div>
+          <div class="field"><label>Partner 3 — Name (optional)</label><input type="text" id="p3n" placeholder="e.g. Khalid"/></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Partner 4 — Capital (optional)</label><div class="prefix-wrap"><span class="prefix" id="sym5">$</span><input type="number" id="p4c" placeholder="0" min="0"/></div></div>
+          <div class="field"><label>Partner 4 — Name (optional)</label><input type="text" id="p4n" placeholder="e.g. Yusuf"/></div>
+        </div>
+        <button class="calc-btn" onclick="calcMush()">Calculate Distribution →</button>
+        <div class="result-panel" id="result">
+          <p class="result-title">📊 Profit / Loss Distribution</p>
+          <div class="result-grid" id="result-grid"></div>
+          <p class="result-note" id="r-note">—</p>
+        </div>
+      </div>
+    </div>
+    <div class="ad-slot"><div class="ad-slot-label">Advertisement</div><p>Ad space — 336×280</p></div>
+    <div class="info-box fade-up-3">
+      <h3>📖 What is Musharakah?</h3>
+      <p>Musharakah means "partnership" in Arabic. It is a joint enterprise where all partners contribute capital and share profits and losses in proportion to their investment. It is one of the most important and encouraged forms of Islamic finance.</p>
+      <ul style="margin-top:10px;">
+        <li>All partners contribute capital and share both profit AND loss</li>
+        <li>Profit is shared by pre-agreed ratio (default: capital ratio)</li>
+        <li>Loss is always shared in proportion to capital — this is mandatory</li>
+        <li>All partners have the right to participate in management</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon">☪</div><span class="logo-text">Halal<span>Calc</span></span></a><p>Free Islamic finance calculators trusted by Muslims worldwide.</p></div>
+      <div class="footer-col"><h4>Calculators</h4><a href="zakat.html">Zakat</a><a href="murabaha.html">Murabaha</a><a href="musharakah.html">Musharakah</a><a href="ijara.html">Ijara</a></div>
+      <div class="footer-col"><h4>Site</h4><a href="index.html">Home</a><a href="#">About</a><a href="#">Privacy</a></div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 HalalCalc</span><span class="disclaimer">For informational purposes only. Consult a qualified Islamic scholar.</span></div>
+  </div>
+</footer>
+<script>
+  const cur = document.getElementById('currency');
+  cur.addEventListener('change', () => ['sym1','sym2','sym3','sym4','sym5'].forEach(id => document.getElementById(id).textContent = cur.value));
+  function fmt(n) { return cur.value + Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function calcMush() {
+    const profit = parseFloat(document.getElementById('profit').value)||0;
+    const isLoss = document.getElementById('pl_type').value === 'loss';
+    const partners = [
+      { c: parseFloat(document.getElementById('p1c').value)||0, n: document.getElementById('p1n').value||'Partner 1' },
+      { c: parseFloat(document.getElementById('p2c').value)||0, n: document.getElementById('p2n').value||'Partner 2' },
+      { c: parseFloat(document.getElementById('p3c').value)||0, n: document.getElementById('p3n').value||'Partner 3' },
+      { c: parseFloat(document.getElementById('p4c').value)||0, n: document.getElementById('p4n').value||'Partner 4' },
+    ].filter(p => p.c > 0);
+    if (partners.length < 2) { alert('Please enter capital for at least 2 partners.'); return; }
+    const total = partners.reduce((a,p)=>a+p.c,0);
+    const grid = document.getElementById('result-grid');
+    grid.innerHTML = partners.map(p => {
+      const pct = (p.c / total * 100).toFixed(1);
+      const share = profit * (p.c / total);
+      return `<div class="result-item">
+        <span class="val">${fmt(share)}</span>
+        <span class="lbl">${p.n} (${pct}%)</span>
+      </div>`;
+    }).join('') + `<div class="result-item"><span class="val">${fmt(profit)}</span><span class="lbl">Total ${isLoss?'Loss':'Profit'}</span></div>`;
+    document.getElementById('r-note').textContent = `✅ Distribution based on capital ratio. Total capital: ${fmt(total)}. ${isLoss?'Each partner absorbs losses proportional to their investment — as required by Shariah.':''}`;
+    const panel = document.getElementById('result');
+    panel.classList.add('show');
+    panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+</script>
+</body>
+</html>

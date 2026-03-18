@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Murabaha Calculator — Islamic Home Finance Tool | HalalCalc</title>
+<meta name="description" content="Calculate Murabaha (cost-plus) financing for homes and assets. Find your profit margin, total price, and monthly installments — Shariah compliant."/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">☪</div>
+      <span class="logo-text">Halal<span>Calc</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="zakat.html">Zakat</a>
+      <a href="murabaha.html" class="active">Murabaha</a>
+      <a href="musharakah.html">Musharakah</a>
+      <a href="ijara.html">Ijara</a>
+    </div>
+  </div>
+</nav>
+
+<div class="calc-page">
+  <div class="calc-page-inner">
+
+    <div class="calc-page-header fade-up">
+      <div class="breadcrumb"><a href="index.html">Home</a> › Murabaha Calculator</div>
+      <h1>🏠 Murabaha Calculator</h1>
+      <p>Calculate cost-plus financing for home or asset purchases — the halal alternative to a mortgage.</p>
+    </div>
+
+    <div class="ad-slot">
+      <div class="ad-slot-label">Advertisement</div>
+      <p>Ad space — 728×90</p>
+    </div>
+
+    <div class="calc-box fade-up-2">
+      <div class="calc-box-header">
+        <span>🏠</span>
+        <div>
+          <h2>Murabaha Calculator</h2>
+          <p>Bank buys the asset and sells it to you at cost + agreed profit margin</p>
+        </div>
+      </div>
+      <div class="calc-body">
+
+        <div class="form-row single">
+          <div class="field">
+            <label>Currency</label>
+            <select id="currency">
+              <option value="$">USD — US Dollar ($)</option>
+              <option value="£">GBP — British Pound (£)</option>
+              <option value="₨">PKR — Pakistani Rupee (₨)</option>
+              <option value="﷼">SAR — Saudi Riyal (﷼)</option>
+              <option value="د.إ">AED — UAE Dirham (د.إ)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Asset / Property Cost Price</label>
+            <div class="prefix-wrap"><span class="prefix" id="sym1">$</span><input type="number" id="cost" placeholder="e.g. 200000" min="0"/></div>
+          </div>
+          <div class="field">
+            <label>Down Payment (if any)</label>
+            <div class="prefix-wrap"><span class="prefix" id="sym2">$</span><input type="number" id="down" placeholder="e.g. 20000" min="0"/></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Agreed Profit Margin (%)</label>
+            <input type="number" id="margin" placeholder="e.g. 15" min="0" max="100" step="0.1"/>
+          </div>
+          <div class="field">
+            <label>Repayment Period (years)</label>
+            <input type="number" id="years" placeholder="e.g. 20" min="1" max="40"/>
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="calcMurabaha()">Calculate Murabaha →</button>
+
+        <div class="result-panel" id="result">
+          <p class="result-title">📊 Murabaha Breakdown</p>
+          <div class="result-grid">
+            <div class="result-item">
+              <span class="val" id="r-cost">$0</span>
+              <span class="lbl">Original Cost Price</span>
+            </div>
+            <div class="result-item">
+              <span class="val" id="r-profit">$0</span>
+              <span class="lbl">Bank's Profit Amount</span>
+            </div>
+            <div class="result-item">
+              <span class="val" id="r-total">$0</span>
+              <span class="lbl">Total Sale Price</span>
+            </div>
+            <div class="result-item">
+              <span class="val" id="r-financed">$0</span>
+              <span class="lbl">Amount Financed</span>
+            </div>
+            <div class="result-item">
+              <span class="val" id="r-monthly">$0</span>
+              <span class="lbl">Monthly Installment</span>
+            </div>
+            <div class="result-item">
+              <span class="val" id="r-total-pay">$0</span>
+              <span class="lbl">Total You Pay</span>
+            </div>
+          </div>
+          <p class="result-note" id="r-note">—</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="ad-slot">
+      <div class="ad-slot-label">Advertisement</div>
+      <p>Ad space — 336×280</p>
+    </div>
+
+    <div class="info-box fade-up-3">
+      <h3>📖 What is Murabaha?</h3>
+      <p>Murabaha is an Islamic finance contract where the bank or financier purchases an asset and then sells it to the customer at a higher, agreed price (cost + profit margin). The customer pays in installments. Because it is a sale — not a loan with interest — it is considered Shariah-compliant.</p>
+      <ul style="margin-top:10px;">
+        <li>The bank must actually own the asset before selling it to you</li>
+        <li>The profit margin is fixed and disclosed upfront — no hidden fees</li>
+        <li>Once agreed, the total sale price cannot change</li>
+        <li>Widely used for home finance, car finance, and business equipment</li>
+      </ul>
+    </div>
+
+    <div class="info-box">
+      <h3>🔍 Murabaha vs Conventional Mortgage</h3>
+      <ul>
+        <li><strong>Conventional:</strong> You borrow money and pay back with interest (Riba — forbidden)</li>
+        <li><strong>Murabaha:</strong> Bank buys the asset, sells to you at fixed profit (Halal)</li>
+        <li>The end monthly payment may look similar, but the structure is fundamentally different</li>
+        <li>In Murabaha, you are buying an asset — not borrowing money</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">☪</div>
+          <span class="logo-text">Halal<span>Calc</span></span>
+        </a>
+        <p>Free Islamic finance calculators trusted by Muslims worldwide.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="zakat.html">Zakat</a>
+        <a href="murabaha.html">Murabaha</a>
+        <a href="musharakah.html">Musharakah</a>
+        <a href="ijara.html">Ijara</a>
+        <a href="nisab.html">Nisab</a>
+        <a href="sadaqah.html">Sadaqah</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="index.html">Home</a>
+        <a href="#">About</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 HalalCalc</span>
+      <span class="disclaimer">For informational purposes only. Consult a qualified Islamic scholar for official rulings.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const currency = document.getElementById('currency');
+  currency.addEventListener('change', () => {
+    ['sym1','sym2'].forEach(id => document.getElementById(id).textContent = currency.value);
+  });
+  function fmt(n) {
+    return currency.value + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function calcMurabaha() {
+    const cost = parseFloat(document.getElementById('cost').value)||0;
+    const down = parseFloat(document.getElementById('down').value)||0;
+    const margin = parseFloat(document.getElementById('margin').value)||0;
+    const years = parseFloat(document.getElementById('years').value)||1;
+    if (!cost) { alert('Please enter the asset cost price.'); return; }
+    const profit = cost * (margin / 100);
+    const totalSale = cost + profit;
+    const financed = totalSale - down;
+    const months = years * 12;
+    const monthly = financed / months;
+    document.getElementById('r-cost').textContent = fmt(cost);
+    document.getElementById('r-profit').textContent = fmt(profit);
+    document.getElementById('r-total').textContent = fmt(totalSale);
+    document.getElementById('r-financed').textContent = fmt(financed);
+    document.getElementById('r-monthly').textContent = fmt(monthly);
+    document.getElementById('r-total-pay').textContent = fmt(financed + down);
+    document.getElementById('r-note').textContent =
+      `✅ You will pay ${fmt(monthly)} per month for ${years} years. Total sale price is fixed at ${fmt(totalSale)} — the profit margin of ${margin}% (${fmt(profit)}) is agreed upfront and cannot change.`;
+    const panel = document.getElementById('result');
+    panel.classList.add('show');
+    panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+</script>
+</body>
+</html>

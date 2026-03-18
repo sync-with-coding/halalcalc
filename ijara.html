@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ijara Calculator — Islamic Leasing Finance Tool | HalalCalc</title>
+<meta name="description" content="Calculate Islamic Ijara (leasing) payments, total rental cost, and ownership transfer amounts. Shariah-compliant lease calculator."/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><div class="logo-icon">☪</div><span class="logo-text">Halal<span>Calc</span></span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="zakat.html">Zakat</a><a href="murabaha.html">Murabaha</a><a href="musharakah.html">Musharakah</a><a href="ijara.html" class="active">Ijara</a>
+    </div>
+  </div>
+</nav>
+<div class="calc-page">
+  <div class="calc-page-inner">
+    <div class="calc-page-header fade-up">
+      <div class="breadcrumb"><a href="index.html">Home</a> › Ijara Calculator</div>
+      <h1>🔑 Ijara Calculator</h1>
+      <p>Calculate Islamic lease payments for assets, homes, and equipment under Ijara or Ijara wa Iqtina contracts.</p>
+    </div>
+    <div class="ad-slot"><div class="ad-slot-label">Advertisement</div><p>Ad space — 728×90</p></div>
+    <div class="calc-box fade-up-2">
+      <div class="calc-box-header">
+        <span>🔑</span>
+        <div><h2>Ijara Calculator</h2><p>Islamic lease — rent payments for asset use</p></div>
+      </div>
+      <div class="calc-body">
+        <div class="form-row single">
+          <div class="field">
+            <label>Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option><option value="£">GBP (£)</option>
+              <option value="₨">PKR (₨)</option><option value="﷼">SAR (﷼)</option><option value="د.إ">AED (د.إ)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Asset Value</label><div class="prefix-wrap"><span class="prefix" id="sym1">$</span><input type="number" id="asset_val" placeholder="e.g. 200000" min="0"/></div></div>
+          <div class="field"><label>Ijara Type</label>
+            <select id="ijara_type">
+              <option value="operating">Ijara (Operating Lease — no ownership transfer)</option>
+              <option value="finance">Ijara wa Iqtina (Finance Lease — ownership transfer)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Lease Term (years)</label><input type="number" id="years" placeholder="e.g. 5" min="1" max="30"/></div>
+          <div class="field"><label>Annual Rental Rate (%)</label><input type="number" id="rate" placeholder="e.g. 8" min="0" max="100" step="0.1"/></div>
+        </div>
+        <div class="form-row" id="residual_row">
+          <div class="field"><label>Residual / Transfer Value (Ijara wa Iqtina)</label><div class="prefix-wrap"><span class="prefix" id="sym2">$</span><input type="number" id="residual" placeholder="e.g. 1" min="0"/></div></div>
+          <div class="field"><label>Down Payment (optional)</label><div class="prefix-wrap"><span class="prefix" id="sym3">$</span><input type="number" id="down" placeholder="0" min="0"/></div></div>
+        </div>
+        <button class="calc-btn" onclick="calcIjara()">Calculate Ijara Payments →</button>
+        <div class="result-panel" id="result">
+          <p class="result-title">📊 Ijara Payment Schedule</p>
+          <div class="result-grid">
+            <div class="result-item"><span class="val" id="r-monthly">$0</span><span class="lbl">Monthly Rent</span></div>
+            <div class="result-item"><span class="val" id="r-annual">$0</span><span class="lbl">Annual Rent</span></div>
+            <div class="result-item"><span class="val" id="r-total-rent">$0</span><span class="lbl">Total Rent Paid</span></div>
+            <div class="result-item"><span class="val" id="r-residual">$0</span><span class="lbl">Transfer Amount</span></div>
+            <div class="result-item"><span class="val" id="r-total-cost">$0</span><span class="lbl">Total Cost</span></div>
+            <div class="result-item"><span class="val" id="r-asset">$0</span><span class="lbl">Asset Value</span></div>
+          </div>
+          <p class="result-note" id="r-note">—</p>
+        </div>
+      </div>
+    </div>
+    <div class="ad-slot"><div class="ad-slot-label">Advertisement</div><p>Ad space — 336×280</p></div>
+    <div class="info-box fade-up-3">
+      <h3>📖 What is Ijara?</h3>
+      <p>Ijara means "lease" or "rent" in Arabic. The bank or financier purchases an asset and leases it to the customer for an agreed rental over a fixed period. The bank retains ownership during the lease — making it Shariah-compliant (no interest is charged).</p>
+      <ul style="margin-top:10px;">
+        <li><strong>Ijara (Operating):</strong> Pure lease — you use the asset, return it at end of term</li>
+        <li><strong>Ijara wa Iqtina:</strong> Lease-to-own — you rent and then buy at a token price at end</li>
+        <li>Rental amount is fixed and agreed upfront</li>
+        <li>Widely used for home finance, car leasing, and commercial equipment</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon">☪</div><span class="logo-text">Halal<span>Calc</span></span></a><p>Free Islamic finance calculators trusted by Muslims worldwide.</p></div>
+      <div class="footer-col"><h4>Calculators</h4><a href="zakat.html">Zakat</a><a href="murabaha.html">Murabaha</a><a href="musharakah.html">Musharakah</a><a href="ijara.html">Ijara</a></div>
+      <div class="footer-col"><h4>Site</h4><a href="index.html">Home</a><a href="#">About</a><a href="#">Privacy</a></div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 HalalCalc</span><span class="disclaimer">For informational purposes only. Consult a qualified Islamic scholar.</span></div>
+  </div>
+</footer>
+<script>
+  const cur = document.getElementById('currency');
+  cur.addEventListener('change', () => ['sym1','sym2','sym3'].forEach(id => document.getElementById(id).textContent = cur.value));
+  function fmt(n) { return cur.value + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function calcIjara() {
+    const val = parseFloat(document.getElementById('asset_val').value)||0;
+    const years = parseFloat(document.getElementById('years').value)||1;
+    const rate = parseFloat(document.getElementById('rate').value)||0;
+    const residual = parseFloat(document.getElementById('residual').value)||0;
+    const down = parseFloat(document.getElementById('down').value)||0;
+    const type = document.getElementById('ijara_type').value;
+    if (!val) { alert('Please enter the asset value.'); return; }
+    const financedVal = val - down;
+    const annualRent = financedVal * (rate / 100);
+    const monthly = annualRent / 12;
+    const totalRent = annualRent * years;
+    const totalCost = totalRent + residual + down;
+    document.getElementById('r-monthly').textContent = fmt(monthly);
+    document.getElementById('r-annual').textContent = fmt(annualRent);
+    document.getElementById('r-total-rent').textContent = fmt(totalRent);
+    document.getElementById('r-residual').textContent = fmt(residual);
+    document.getElementById('r-total-cost').textContent = fmt(totalCost);
+    document.getElementById('r-asset').textContent = fmt(val);
+    const typeLabel = type === 'finance' ? 'Ijara wa Iqtina (lease-to-own)' : 'Ijara (operating lease)';
+    document.getElementById('r-note').textContent =
+      `✅ ${typeLabel}. Monthly rental: ${fmt(monthly)} for ${years} years. Total rental paid: ${fmt(totalRent)}.${type==='finance'?' Ownership transfers at end of lease for '+fmt(residual)+'.':''}`;
+    document.getElementById('result').classList.add('show');
+    document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+</script>
+</body>
+</html>

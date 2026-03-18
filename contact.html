@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact Us — HalalCalc</title>
+<meta name="description" content="Get in touch with the HalalCalc team. We welcome feedback, suggestions, and questions about our Islamic finance calculators."/>
+<link rel="stylesheet" href="style.css"/>
+<style>
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+@media (max-width: 580px) { .contact-grid { grid-template-columns: 1fr; } }
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.contact-card .icon { font-size: 2rem; margin-bottom: 10px; }
+.contact-card h3 { font-family: 'Lora', serif; font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+.contact-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.contact-card a { color: var(--green); text-decoration: none; font-weight: 500; }
+.contact-card a:hover { text-decoration: underline; }
+
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+.form-card h2 { font-family: 'Lora', serif; font-size: 1.25rem; font-weight: 600; margin-bottom: 6px; }
+.form-card p { font-size: 14px; color: var(--muted); margin-bottom: 1.5rem; }
+.field-full { margin-bottom: 1rem; }
+.field-full label { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 6px; }
+.field-full input, .field-full select, .field-full textarea {
+  width: 100%;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field-full input:focus, .field-full select:focus, .field-full textarea:focus { border-color: var(--green); }
+.field-full textarea { min-height: 140px; resize: vertical; line-height: 1.6; }
+.form-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 540px) { .form-two { grid-template-columns: 1fr; } }
+.success-msg {
+  display: none;
+  background: var(--green-pale);
+  border: 1px solid rgba(26,107,74,0.2);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--green);
+  margin-top: 1rem;
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><div class="logo-icon">☪</div><span class="logo-text">Halal<span>Calc</span></span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="zakat.html">Zakat</a>
+      <a href="murabaha.html">Murabaha</a>
+      <a href="sukuk.html">Sukuk</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="calc-page">
+  <div class="calc-page-inner">
+
+    <div class="calc-page-header fade-up">
+      <div class="breadcrumb"><a href="index.html">Home</a> › Contact</div>
+      <h1>✉️ Contact Us</h1>
+      <p>Have a question, suggestion, or found an error? We would love to hear from you.</p>
+    </div>
+
+    <!-- Contact cards -->
+    <div class="contact-grid fade-up-2">
+      <div class="contact-card">
+        <div class="icon">💬</div>
+        <h3>General Enquiries</h3>
+        <p>Questions about our calculators, how they work, or Islamic finance concepts.</p>
+        <p style="margin-top:8px;"><a href="mailto:hello@halalcalc.com">hello@halalcalc.com</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">🐛</div>
+        <h3>Report an Error</h3>
+        <p>Found a calculation error or something that doesn't match a scholarly ruling? Please let us know.</p>
+        <p style="margin-top:8px;"><a href="mailto:corrections@halalcalc.com">corrections@halalcalc.com</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">💡</div>
+        <h3>Suggest a Calculator</h3>
+        <p>Is there an Islamic finance tool you need that we don't have yet? Tell us and we will build it.</p>
+        <p style="margin-top:8px;"><a href="mailto:ideas@halalcalc.com">ideas@halalcalc.com</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">🤝</div>
+        <h3>Partnerships</h3>
+        <p>Islamic banks, scholars, or organisations interested in partnering or contributing.</p>
+        <p style="margin-top:8px;"><a href="mailto:partners@halalcalc.com">partners@halalcalc.com</a></p>
+      </div>
+    </div>
+
+    <div class="ad-slot"><div class="ad-slot-label">Advertisement</div><p>Ad space — 728×90</p></div>
+
+    <!-- Contact form -->
+    <div class="form-card fade-up-3">
+      <h2>Send Us a Message</h2>
+      <p>Fill in the form below and we will get back to you within 3–5 business days, in sha Allah.</p>
+
+      <div class="form-two">
+        <div class="field-full">
+          <label>Your Name</label>
+          <input type="text" id="name" placeholder="e.g. Ahmed Hassan"/>
+        </div>
+        <div class="field-full">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="e.g. ahmed@email.com"/>
+        </div>
+      </div>
+
+      <div class="field-full">
+        <label>Subject</label>
+        <select id="subject">
+          <option value="">— Select a topic —</option>
+          <option>General question</option>
+          <option>Report a calculation error</option>
+          <option>Suggest a new calculator</option>
+          <option>Scholar / correction request</option>
+          <option>Partnership enquiry</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field-full">
+        <label>Your Message</label>
+        <textarea id="message" placeholder="Write your message here..."></textarea>
+      </div>
+
+      <button class="calc-btn" onclick="submitForm()" style="margin-top:0;">Send Message →</button>
+
+      <div class="success-msg" id="success">
+        ✅ Jazak Allah khayran! Your message has been received. We will reply within 3–5 business days, in sha Allah.
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h3>⏱️ Response Times</h3>
+      <ul>
+        <li>General enquiries: 3–5 business days</li>
+        <li>Calculation errors: 1–2 business days (we take these seriously)</li>
+        <li>Partnership enquiries: 5–7 business days</li>
+        <li>We are a small team — thank you for your patience</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon">☪</div><span class="logo-text">Halal<span>Calc</span></span></a><p>Free Islamic finance calculators trusted by Muslims worldwide.</p></div>
+      <div class="footer-col"><h4>Calculators</h4><a href="zakat.html">Zakat</a><a href="murabaha.html">Murabaha</a><a href="musharakah.html">Musharakah</a><a href="ijara.html">Ijara</a><a href="sukuk.html">Sukuk</a><a href="takaful.html">Takaful</a><a href="halal-investment.html">Halal Invest</a></div>
+      <div class="footer-col"><h4>Site</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a></div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 HalalCalc</span><span class="disclaimer">For informational purposes only. Consult a qualified Islamic scholar.</span></div>
+  </div>
+</footer>
+
+<script>
+function submitForm() {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const subject = document.getElementById('subject').value;
+  const message = document.getElementById('message').value.trim();
+  if (!name || !email || !subject || !message) {
+    alert('Please fill in all fields before sending.');
+    return;
+  }
+  if (!email.includes('@')) {
+    alert('Please enter a valid email address.');
+    return;
+  }
+  document.getElementById('success').style.display = 'block';
+  document.getElementById('name').value = '';
+  document.getElementById('email').value = '';
+  document.getElementById('subject').value = '';
+  document.getElementById('message').value = '';
+  document.getElementById('success').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>

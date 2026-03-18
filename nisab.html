@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nisab Calculator 2025 — Gold & Silver Threshold | HalalCalc</title>
+<meta name="description" content="Check today's Nisab threshold in your currency. Calculate if Zakat is due on your wealth using gold (85g) or silver (595g) standard."/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><div class="logo-icon">☪</div><span class="logo-text">Halal<span>Calc</span></span></a>
+    <div class="nav-links"><a href="index.html">Home</a><a href="zakat.html">Zakat</a><a href="murabaha.html">Murabaha</a><a href="musharakah.html">Musharakah</a><a href="ijara.html">Ijara</a></div>
+  </div>
+</nav>
+<div class="calc-page">
+  <div class="calc-page-inner">
+    <div class="calc-page-header fade-up">
+      <div class="breadcrumb"><a href="index.html">Home</a> › Nisab Calculator</div>
+      <h1>⚖️ Nisab Threshold Calculator</h1>
+      <p>Enter today's gold or silver price to find your Nisab threshold and check if Zakat is due.</p>
+    </div>
+    <div class="ad-slot"><div class="ad-slot-label">Advertisement</div><p>Ad space — 728×90</p></div>
+    <div class="calc-box fade-up-2">
+      <div class="calc-box-header"><span>⚖️</span><div><h2>Nisab Calculator</h2><p>Based on gold (85g) and silver (595g) standards</p></div></div>
+      <div class="calc-body">
+        <div class="form-row">
+          <div class="field"><label>Currency</label>
+            <select id="currency"><option value="$">USD ($)</option><option value="£">GBP (£)</option><option value="₨">PKR (₨)</option><option value="﷼">SAR (﷼)</option><option value="د.إ">AED (د.إ)</option></select>
+          </div>
+          <div class="field"><label>Price of Gold per gram (today)</label><div class="prefix-wrap"><span class="prefix" id="sym1">$</span><input type="number" id="gold_price" placeholder="e.g. 75" min="0" step="0.01"/></div></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Price of Silver per gram (today)</label><div class="prefix-wrap"><span class="prefix" id="sym2">$</span><input type="number" id="silver_price" placeholder="e.g. 0.90" min="0" step="0.01"/></div></div>
+          <div class="field"><label>Your total zakatable wealth</label><div class="prefix-wrap"><span class="prefix" id="sym3">$</span><input type="number" id="wealth" placeholder="e.g. 10000" min="0"/></div></div>
+        </div>
+        <button class="calc-btn" onclick="calcNisab()">Calculate Nisab →</button>
+        <div class="result-panel" id="result">
+          <p class="result-title">📊 Nisab Thresholds</p>
+          <div class="result-grid">
+            <div class="result-item"><span class="val" id="r-gold-nisab">$0</span><span class="lbl">Gold Nisab (85g)</span></div>
+            <div class="result-item"><span class="val" id="r-silver-nisab">$0</span><span class="lbl">Silver Nisab (595g)</span></div>
+            <div class="result-item"><span class="val" id="r-wealth">$0</span><span class="lbl">Your Wealth</span></div>
+            <div class="result-item"><span class="val" id="r-zakat-gold">$0</span><span class="lbl">Zakat (gold standard)</span></div>
+          </div>
+          <p class="result-note" id="r-note">—</p>
+        </div>
+      </div>
+    </div>
+    <div class="ad-slot"><div class="ad-slot-label">Advertisement</div><p>Ad space — 336×280</p></div>
+    <div class="info-box fade-up-3">
+      <h3>📖 What is Nisab?</h3>
+      <p>Nisab is the minimum amount of wealth a Muslim must possess before Zakat becomes obligatory. It is equivalent to 85 grams of gold or 595 grams of silver — whichever you use as your standard.</p>
+      <ul style="margin-top:10px;">
+        <li>Gold standard (85g) is recommended by most contemporary scholars</li>
+        <li>Silver standard (595g) is lower and results in more people paying Zakat</li>
+        <li>Wealth must have been held for one full lunar year (Hawl)</li>
+        <li>Check gold/silver prices at kitco.com or goldprice.org</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon">☪</div><span class="logo-text">Halal<span>Calc</span></span></a><p>Free Islamic finance calculators trusted by Muslims worldwide.</p></div>
+      <div class="footer-col"><h4>Calculators</h4><a href="zakat.html">Zakat</a><a href="murabaha.html">Murabaha</a><a href="musharakah.html">Musharakah</a><a href="ijara.html">Ijara</a><a href="nisab.html">Nisab</a><a href="sadaqah.html">Sadaqah</a></div>
+      <div class="footer-col"><h4>Site</h4><a href="index.html">Home</a><a href="#">About</a><a href="#">Privacy</a></div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 HalalCalc</span><span class="disclaimer">For informational purposes only. Consult a qualified Islamic scholar.</span></div>
+  </div>
+</footer>
+<script>
+  const cur = document.getElementById('currency');
+  cur.addEventListener('change', () => ['sym1','sym2','sym3'].forEach(id => document.getElementById(id).textContent = cur.value));
+  function fmt(n) { return cur.value + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function calcNisab() {
+    const gp = parseFloat(document.getElementById('gold_price').value)||0;
+    const sp = parseFloat(document.getElementById('silver_price').value)||0;
+    const wealth = parseFloat(document.getElementById('wealth').value)||0;
+    const goldNisab = gp * 85;
+    const silverNisab = sp * 595;
+    const zakatGold = wealth >= goldNisab && goldNisab > 0 ? wealth * 0.025 : 0;
+    document.getElementById('r-gold-nisab').textContent = fmt(goldNisab);
+    document.getElementById('r-silver-nisab').textContent = fmt(silverNisab);
+    document.getElementById('r-wealth').textContent = fmt(wealth);
+    document.getElementById('r-zakat-gold').textContent = fmt(zakatGold);
+    let note = '';
+    if (!gp && !sp) note = '⚠️ Please enter today\'s gold or silver price per gram.';
+    else if (wealth >= goldNisab && goldNisab > 0) note = `✅ Your wealth (${fmt(wealth)}) exceeds the gold Nisab (${fmt(goldNisab)}). Zakat is due: ${fmt(zakatGold)}.`;
+    else if (goldNisab > 0) note = `✅ Your wealth (${fmt(wealth)}) is below the gold Nisab threshold (${fmt(goldNisab)}). No Zakat is due this year.`;
+    document.getElementById('r-note').textContent = note;
+    document.getElementById('result').classList.add('show');
+    document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zakat Calculator 2025 — Free Islamic Zakat Tool | HalalCalc</title>
+<meta name="description" content="Calculate your Zakat easily and accurately. Enter your cash, gold, silver, investments and business assets to find your exact Zakat amount."/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">☪</div>
+      <span class="logo-text">Halal<span>Calc</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="zakat.html" class="active">Zakat</a>
+      <a href="murabaha.html">Murabaha</a>
+      <a href="musharakah.html">Musharakah</a>
+      <a href="ijara.html">Ijara</a>
+    </div>
+  </div>
+</nav>
+
+<div class="calc-page">
+  <div class="calc-page-inner">
+
+    <div class="calc-page-header fade-up">
+      <div class="breadcrumb"><a href="index.html">Home</a> › Zakat Calculator</div>
+      <h1>🌙 Zakat Calculator</h1>
+      <p>Calculate your annual Zakat obligation based on all your assets. Nisab thresholds included.</p>
+    </div>
+
+    <!-- AD TOP -->
+    <div class="ad-slot">
+      <div class="ad-slot-label">Advertisement</div>
+      <p>Ad space — 728×90</p>
+    </div>
+
+    <div class="calc-box fade-up-2">
+      <div class="calc-box-header">
+        <span>🌙</span>
+        <div>
+          <h2>Zakat Calculator</h2>
+          <p>Enter your assets held for one full lunar year (Hawl)</p>
+        </div>
+      </div>
+      <div class="calc-body">
+
+        <div class="form-row single">
+          <div class="field">
+            <label>Currency</label>
+            <select id="currency">
+              <option value="$">USD — US Dollar ($)</option>
+              <option value="£">GBP — British Pound (£)</option>
+              <option value="₨">PKR — Pakistani Rupee (₨)</option>
+              <option value="﷼">SAR — Saudi Riyal (﷼)</option>
+              <option value="د.إ">AED — UAE Dirham (د.إ)</option>
+            </select>
+          </div>
+        </div>
+
+        <p style="font-size:13px;font-weight:600;color:var(--green);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">Cash & Bank</p>
+        <div class="form-row">
+          <div class="field">
+            <label>Cash in hand</label>
+            <div class="prefix-wrap"><span class="prefix" id="sym1">$</span><input type="number" id="cash" placeholder="0" min="0"/></div>
+          </div>
+          <div class="field">
+            <label>Money in bank accounts</label>
+            <div class="prefix-wrap"><span class="prefix" id="sym2">$</span><input type="number" id="bank" placeholder="0" min="0"/></div>
+          </div>
+        </div>
+
+        <p style="font-size:13px;font-weight:600;color:var(--green);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">Gold & Silver</p>
+        <div class="form-row">
+          <div class="field">
+            <label>Gold value (in currency)</label>
+            <div class="prefix-wrap"><span class="prefix" id="sym3">$</span><input type="number" id="gold" placeholder="0" min="0"/></div>
+          </div>
+          <div class="field">
+            <label>Silver value (in currency)</label>
+            <div class="prefix-wrap"><span class="prefix" id="sym4">$</span><input type="number" id="silver" placeholder="0" min="0"/></div>
+          </div>
+        </div>
+
+        <p style="font-size:13px;font-weight:600;color:var(--green);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">Investments & Business</p>
+        <div class="form-row">
+          <div class="field">
+            <label>Stocks / investments</label>
+            <div class="prefix-wrap"><span class="prefix" id="sym5">$</span><input type="number" id="invest" placeholder="0" min="0"/></div>
+          </div>
+          <div class="field">
+            <label>Business inventory / assets</label>
+            <div class="prefix-wrap"><span class="prefix" id="sym6">$</span><input type="number" id="business" placeholder="0" min="0"/></div>
+          </div>
+        </div>
+
+        <p style="font-size:13px;font-weight:600;color:var(--green);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">Money Owed to You</p>
+        <div class="form-row">
+          <div class="field">
+            <label>Loans you've given out</label>
+            <div class="prefix-wrap"><span class="prefix" id="sym7">$</span><input type="number" id="loans_out" placeholder="0" min="0"/></div>
+          </div>
+          <div class="field">
+            <label>Debts you owe (deductible)</label>
+            <div class="prefix-wrap"><span class="prefix" id="sym8">$</span><input type="number" id="debts" placeholder="0" min="0"/></div>
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="field">
+            <label>Nisab standard</label>
+            <select id="nisab_type">
+              <option value="gold">Gold standard — 85g (recommended by most scholars)</option>
+              <option value="silver">Silver standard — 595g (more inclusive)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="field">
+            <label>Current Nisab value in your currency</label>
+            <div class="prefix-wrap"><span class="prefix" id="sym9">$</span><input type="number" id="nisab_val" placeholder="e.g. 5000" min="0"/></div>
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="calcZakat()">Calculate My Zakat →</button>
+
+        <div class="result-panel" id="result">
+          <p class="result-title">📊 Your Zakat Calculation</p>
+          <div class="result-grid">
+            <div class="result-item">
+              <span class="val" id="r-total">$0</span>
+              <span class="lbl">Total Zakatable Assets</span>
+            </div>
+            <div class="result-item">
+              <span class="val" id="r-nisab">$5,000</span>
+              <span class="lbl">Nisab Threshold</span>
+            </div>
+            <div class="result-item">
+              <span class="val" id="r-zakat">$0</span>
+              <span class="lbl">Zakat Due (2.5%)</span>
+            </div>
+            <div class="result-item">
+              <span class="val" id="r-monthly">$0</span>
+              <span class="lbl">Monthly Equivalent</span>
+            </div>
+          </div>
+          <p class="result-note" id="r-note">—</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- AD MID -->
+    <div class="ad-slot">
+      <div class="ad-slot-label">Advertisement</div>
+      <p>Ad space — 336×280 rectangle</p>
+    </div>
+
+    <div class="info-box fade-up-3">
+      <h3>📖 How is Zakat calculated?</h3>
+      <p>Zakat is 2.5% of your total zakatable wealth that has been held for one full lunar year (Hawl) and exceeds the Nisab threshold.</p>
+      <ul>
+        <li>Add up all your zakatable assets: cash, gold, silver, investments, business goods, loans given</li>
+        <li>Subtract debts you owe that are due within the year</li>
+        <li>If the net total exceeds Nisab, pay 2.5% as Zakat</li>
+        <li>Gold Nisab = value of 85 grams of gold | Silver Nisab = value of 595 grams of silver</li>
+      </ul>
+    </div>
+
+    <div class="info-box">
+      <h3>⚠️ What is NOT zakatable?</h3>
+      <ul>
+        <li>Your home (primary residence)</li>
+        <li>Personal vehicle used for daily use</li>
+        <li>Furniture, clothing, and household items</li>
+        <li>Tools used for your trade or profession</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">☪</div>
+          <span class="logo-text">Halal<span>Calc</span></span>
+        </a>
+        <p>Free Islamic finance calculators trusted by Muslims worldwide.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="zakat.html">Zakat</a>
+        <a href="murabaha.html">Murabaha</a>
+        <a href="musharakah.html">Musharakah</a>
+        <a href="ijara.html">Ijara</a>
+        <a href="nisab.html">Nisab</a>
+        <a href="sadaqah.html">Sadaqah</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="index.html">Home</a>
+        <a href="#">About</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 HalalCalc</span>
+      <span class="disclaimer">For informational purposes only. Consult a qualified Islamic scholar for official rulings.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const currency = document.getElementById('currency');
+  const symIds = ['sym1','sym2','sym3','sym4','sym5','sym6','sym7','sym8','sym9'];
+  currency.addEventListener('change', () => {
+    const sym = currency.value;
+    symIds.forEach(id => document.getElementById(id).textContent = sym);
+  });
+
+  function fmt(n) {
+    const sym = currency.value;
+    return sym + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+
+  function calcZakat() {
+    const vals = ['cash','bank','gold','silver','invest','business','loans_out'].map(id => parseFloat(document.getElementById(id).value)||0);
+    const debts = parseFloat(document.getElementById('debts').value)||0;
+    const nisab = parseFloat(document.getElementById('nisab_val').value)||0;
+    const total = vals.reduce((a,b)=>a+b,0) - debts;
+    const zakat = total >= nisab && nisab > 0 ? total * 0.025 : 0;
+    const monthly = zakat / 12;
+
+    document.getElementById('r-total').textContent = fmt(Math.max(0, total));
+    document.getElementById('r-nisab').textContent = fmt(nisab);
+    document.getElementById('r-zakat').textContent = fmt(zakat);
+    document.getElementById('r-monthly').textContent = fmt(monthly);
+
+    let note = '';
+    if (nisab <= 0) note = '⚠️ Please enter the current Nisab value in your currency to get an accurate result.';
+    else if (total < nisab) note = '✅ Your total zakatable assets (' + fmt(total) + ') are below the Nisab threshold (' + fmt(nisab) + '). No Zakat is due this year.';
+    else note = '✅ Zakat is due. Your net zakatable assets exceed the Nisab threshold. Pay ' + fmt(zakat) + ' this year, or ' + fmt(monthly) + ' per month.';
+
+    document.getElementById('r-note').textContent = note;
+    const panel = document.getElementById('result');
+    panel.classList.add('show');
+    panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+</script>
+</body>
+</html>
